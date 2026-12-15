@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not renewed subscriptions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="nr">
+  <header>
+    <h1 class="nr-title">Not renewed subscriptions</h1>
+    <p class="nr-lede" id="lede">Loading data…</p>
+    <p class="nr-source" id="source"></p>
+  </header>
+
+  <details class="nr-card nr-layout" id="report-layout" open>
+    <summary><h2>Report layout</h2><span class="nr-layout-state" id="layout-summary"></span></summary>
+    <p class="nr-hint">Drag the fields to change how the table groups its rows, left to right. Drag a field to “Not in report” to leave it out. With the keyboard, arrow keys move a focused field and Enter moves it in or out.</p>
+    <div class="nr-zones">
+      <div>
+        <span class="nr-zone-label">Group rows by</span>
+        <div class="nr-zone" data-zone="used" id="zone-used"></div>
+      </div>
+      <div>
+        <span class="nr-zone-label">Not in report</span>
+        <div class="nr-zone" data-zone="unused" id="zone-unused"></div>
+      </div>
+    </div>
+    <fieldset class="nr-channels">
+      <legend>Channel</legend>
+      <label><input type="checkbox" class="nr-channel" value="Inside Sales" checked> Inside Sales</label>
+      <label><input type="checkbox" class="nr-channel" value="Inside Sales - CA" checked> Inside Sales - CA</label>
+      <label><input type="checkbox" class="nr-channel" value="Channel Partner" checked> Channel Partner</label>
+    </fieldset>
+    <div class="nr-months">
+      <label>Expiry month from <select id="month-from" aria-label="Expiry month from"></select></label>
+      <label>to <select id="month-to" aria-label="Expiry month to"></select></label>
+      <button type="button" class="nr-reset" id="reset">Reset layout, channels and months</button>
+    </div>
+  </details>
+
+  <section class="nr-card" id="not-renewed-table">
+    <h2>Dues and not renewed by group</h2>
+    <p class="nr-note">Not renewed is shaded green for the fewest and red for the most. Rank 1 is the group with the most not renewed.</p>
+    <div class="nr-tablewrap"><table class="nr-table" id="pivot"></table></div>
+    <p class="nr-error" id="error" hidden></p>
+  </section>
+
+  <details class="nr-defs">
+    <summary>How the numbers are worked out</summary>
+    <ul>
+      <li>Dues: subscriptions in the Master tab whose expiry month falls in the chosen range.</li>
+      <li>Not renewed: dues whose Txn Date is blank in Master.</li>
+      <li>Renewal %: 1 minus not renewed divided by dues.</li>
+      <li>% of all not renewed: the group’s not renewed divided by the total not renewed in the table.</li>
+      <li>Channel comes from Owner Party in Master: owners named “Inside Sales (CA Team) …” are Inside Sales - CA, other “Inside Sales (…)” owners are Inside Sales, and every other owner is a Channel Partner.</li>
+      <li>Subtotal rows add up each group of the fields in the layout. Rank and the shading cover the detail rows only.</li>
+      <li>The data is the Dashboard Feed tab of the renewals sheet, which counts Master by GST Feature, Cutomer_Journey, license_type, Activity Tracker, Expiry_Month and channel.</li>
+    </ul>
+  </details>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
